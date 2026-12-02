@@ -1,144 +1,177 @@
-Guion de presentación — Rifa App
+Guion
 
-No se sabe cuántas personas son. Por eso todo está separado en secciones independientes: repartan como quieran; una persona puede tomar varias, o varias personas una. Cada sección tiene qué decir, qué mostrar, tiempo sugerido y preguntas probables.
+La idea no es leer las diapositivas; es contarte la historia con tus palabras. Esto es un guion de apoyo, no un teleprompter.
 
-- Slides: DIAPOSITIVAS.html (offline, ←/→, espacio, Home/End, swipe, 🖨️; sección final con reparto) · DIAPOSITIVAS.md (Marp).
-- Estructura real: ../README.md, ../docs/, ../esquemas/, ../ENTREGA_Revision.html, ALCANCES_Y_LIMITACIONES.md.
+No sabemos cuántas somos. Por eso el guion va por secciones (A–K). Reparte como quieras: uno puede tomar varias, o varios una misma. Nada depende de un número exacto.
+Tips: tú no eres el slide, tú lo explicas. Una idea por slide. Mira a la gente, no al proyector. Si te quedas corto de tiempo, salta lo marcado con [si hay tiempo]. Si alguien pregunta, pausa y responde; luego vuelve.
 
-Reglas de oro para quien exponga
-1. Honestidad: lo implementado vs. lo pendiente. "Dinero real" = contabilidad precisa + recibo, no pasarela bancaria.
-2. Demo > palabras: tener python rifa.py ya corriendo en http://127.0.0.1:8000.
-3. Conectar capas: siempre di en qué capa vive cada cosa.
-4. Números reales: 9 entidades · 8 enums · 8 servicios · 10 tablas · 36 pruebas · ~20 endpoints · sin dependencias.
+La historia en una frase (para empezar o terminar)
+"Organizar una rifa hoy es papel, Excel y WhatsApp, y termina en peleas por quién pagó qué. Rifa App lo pone en una app real, con reglas claras, un solo número no se vende dos veces, cada pago queda conciliado y cada boleto sale con su recibo. Además, como proyecto, está armada con POO en 4 capas, sin mágica y sin dependencias."
+
+Reglas de oro (para quien exponga)
+1. Honestidad: separa claro lo que sí funciona de lo que no. Una limitación dicha con calma genera más confianza que callarla.
+2. Demo > diapositiva: tener python rifa.py corriendo. Lo que se ve, se cree.
+3. Números reales: 9 entidades · 8 enums · 8 servicios · 10 tablas · ~20 endpoints · 36 pruebas · sin dependencias.
+4. Conecta capas: siempre di en qué capa vive cada cosa.
 
 Mapa de secciones (reparto libre)
 
-Sec.  ·  Tema  ·  Slides  ·  Tiempo  ·  Puede llevarlo
-A  ·  Visión y propósito  ·  A1–A3  ·  2–3 min  ·  Cualquiera (mejor quien hable del negocio)
-B  ·  Arquitectura 4 capas  ·  B1–B3  ·  3–4 min  ·  Quien entienda fabrica.py
-C  ·  Modelo de dominio  ·  C1–C3  ·  3 min  ·  Quien estudie back/dominio/
-D  ·  Flujo de compra  ·  D1–D3  ·  3–4 min  ·  Quien estudie servicio_compra.py
-E  ·  Dinero real + recibo  ·  E1–E3  ·  3–4 min  ·  Quien estudie servicio_finanzas.py/util/
-F  ·  Interfaces  ·  F1–F3  ·  3 min  ·  Quien haga el frontend/CLI
-G  ·  Persistencia  ·  G1–G2  ·  2–3 min  ·  Quien estudie orm/
-H  ·  Seguridad  ·  H  ·  2 min  ·  Quien estudie seguridad.py/usuario.py
-I  ·  Calidad  ·  I  ·  2 min  ·  Quien corra tests/
-J  ·  Demo  ·  J1  ·  4–6 min (en vivo)  ·  Quien controle el teclado
-K  ·  Alcances + limitaciones + roadmap  ·  K1–K3  ·  3 min  ·  Quien lea ALCANCES_Y_LIMITACIONES.md
+Sec.  ·  Tema  ·  Tiempo  ·  Sugerencia de quién
+A  ·  Visión y propósito  ·  2–3 min  ·  quien hable del negocio
+B  ·  Arquitectura 4 capas  ·  3–4 min  ·  quien entienda fabrica.py
+C  ·  Modelo de dominio  ·  3 min  ·  quien estudie back/dominio/
+D  ·  Flujo de compra  ·  3–4 min  ·  quien estudie servicio_compra.py
+E  ·  Dinero real + recibo + ingresos  ·  3–4 min  ·  quien estudie util/ y servicio_finanzas.py
+F  ·  Interfaces (web/CLI/API)  ·  3 min  ·  quien haga el frontend/usa la API
+G  ·  Persistencia  ·  2–3 min  ·  quien estudie orm/
+H  ·  Seguridad  ·  2 min  ·  quien estudie seguridad.py
+I  ·  Calidad  ·  2 min  ·  quien corra tests/
+J  ·  Demo en vivo  ·  4–6 min  ·  quien controle el teclado
+K  ·  Alcances/Limitaciones + roadmap  ·  3 min  ·  quien lea ALCANCES_Y_LIMITACIONES.md
 
-Ejemplos de reparto (no es obligatorio):
-- 1 persona: todo, usando DIAPOSITIVAS.html y demo al final.
-- 2: A+B+C+K (uno) · D+E+F+G+H+I+J (otro).
-- 3: (1) visión+arquitectura+persistencia · (2) dominio+compra+dinero+recibo · (3) interfaces+seguridad+calidad+demo+alcances.
-- 4+: 1 persona por sección; mínimo 2 para K y J; uno dedicado a Q&A.
+Ejemplos, sin casarse con nada:
+- 1 persona: todo + demo al final.
+- 2: uno → A, B, C, K · otro → D, E, F, G, H, I, J.
+- 3: (1) visión + arquitectura + persistencia · (2) dominio + compra + dinero + recibo · (3) interfaces + seguridad + calidad + demo + alcances.
+- 4+: una sección c/u; que dos personas tengan J (demo) y K; uno puede quedar para Q&A.
 
-Guion por sección
-Portada
-"Hola. Presentamos Rifa App: una aplicación real, no un mock, que organiza una rifa benéfica — 40 boletos de $50.000, meta $2.000.000 en efectivo — con arquitectura POO de 4 capas. Administra dinero real, permite comprar un boleto y emite un recibo autogenerado. Python 3, sin dependencias externas, SQLite, 36 pruebas. Corre con python rifa.py."
+🟦 Portada (1 min)
+"¡Hola! Somos [nombres]. Vamos a presentar Rifa App. Es una app de verdad para organizar una rifa benéfica — 40 boletos de $50.000, meta $2.000.000 en efectivo — con arquitectura POO de 4 capas. Administra dinero real, deja comprar un boleto y saca un recibo automático. Está hecha en Python, sin instalar nada extra, y corre con un solo comando. Y sí: trae 36 pruebas que pasan."
 
-🅰️ A · Visión y propósito
-Decir:
-- El problema: papel/Excel/WhatsApp → boletos repetidos, recaudación no conciliada, recibos manuales, sorteo opaco.
-- La rifa: 40 boletos 00–39, $50.000, meta $2M en efectivo; números limitados → no se sobrevende.
-- Doble propósito: proyecto académico POO 4 capas + herramienta usable. Sin pip install, sin internet.
-Mostrar: slide A; rifa demo al abrir la web.
-Preguntas: "¿Por qué 4 capas?" → separar UI/contrato/regla/persistencia; testear reglas sin BD; cambiar SQLite sin tocar negocio. "¿Por qué sin dependencias?" → corre en cualquier PC; menos riesgo.
+Si te repartieron una sección, di: "Yo me voy a encargar de [sección]."
 
-🅱️ B · Arquitectura de 4 capas
-Decir:
-- Flujo FRONTEND→API→BACK→ORM; dependencias solo hacia adentro; no se saltan capas.
-- FRONTEND no toca BD; API no tiene SQL ni reglas; BACK puro; ORM no tiene reglas.
-- fabrica.py (composition root) inyecta; una forma de crear app; RepositorioMemoria drop-in.
-- Transacción BEGIN IMMEDIATE/SAVEPOINT/COMMIT/ROLLBACK; compra atómica.
-Mostrar: diagrama B1; src/rifa_app/; esquemas/E01. fabrica.construir_servicios.
-Preguntas: "¿Dónde está la línea API/BACK?" → validación en API, reglas en BACK. "¿Cómo prueban BACK sin BD?" → crear_api_memoria. "¿Atomicidad real?" → tests de no-doble-venta/rollback.
+🅰️ Sección A — Visión y propósito
+Habla así:
+"Empecemos por el porqué. ¿Alguna vez organizaron una rifa con una lista en papel? Pues… duele. La gente reserva el mismo número, luego no aparece el pago, el recibo es un papelito, el sorteo no deja rastro, y nadie sabe cuánto entró por transferencia vs. efectivo. Acá lo resolvemos."
+- La rifa: 40 números (00–39), $50.000 cada uno, premio $2M en efectivo, meta visible en una barra. Números limitados → nada se vende dos veces.
+- Doble propósito: es proyecto académico POO 4 capas y herramienta que alguien podría usar el sábado. No es "solo para mostrar la clase".
+- Sin dependencias: python rifa.py, listo. Offline.
+- Honestidad: el pago es simulado; lo que garantizamos es contabilidad precisa + reconciliación + recibo verificable, no mover plata de un banco. Si alguien pregunta, responde claro (lo retomamos en K).
 
-🅲 C · Modelo de dominio
-Decir:
-- 9 entidades dataclass; 8 enums; reglas puras; no SQL/HTTP.
-- Compra.total_pagado histórico; total derivado; Comprobante = recibo persistente.
-- Máquinas de estado (Boleto/Pago/Compra/Rifa) con validación de transición.
-Mostrar: docs/01, esquemas/E02, back/dominio/.
-Preguntas: "¿Cancelar compra está en dominio o servicio?" → Compra.anular() puro + ServicioCompra.cancelar() orquesta reembolso/ORM. "¿Pago separado de Compra?" → reintentos + pendiente→aprobado.
+[si hay tiempo] "Nosotros elegimos COP sin centavos, $50.000 por boleto y $2M; todo eso se cambia en un archivo de configuración."
 
-🅳 D · Flujo de compra
-Decir:
-- Carriles por capa; verifica usuario, sin duplicados, misma rifa, estado; reserva DISPONIBLE→APARTADO; Pago PENDIENTE; aprobar→VENDIDO+abona+recibo; COMMIT atómico.
-- Reglas: no recomprar VENDIDO; no apartado por otro; no multi-rifa; no ids repetidos.
-- Comprar UN boleto: POST /api/boletos/{id}/comprar / comprar_un_boleto.
-- auto_aprobar=false → PENDIENTE + aprobar/rechazar organizador.
-- Cancelar: ANULADA + libera + rechaza pago + descuenta + anula recibo.
-Mostrar: docs/04, esquemas/E04, servicio_compra.py. En demo, comprar-uno + cancelar.
-Preguntas: "¿Doble venta concurrente?" → transacción + estado + UNIQUE; BEGIN IMMEDIATE. "¿Qué pasa si falla a mitad?" → ROLLBACK, nada queda a medias.
+🅱️ Sección B — Arquitectura de 4 capas
+Habla así:
+"Piensen en un restaurante. El salón no cocina, la cocina no cobra, y nadie de insumos define el menú. Acá son 4 capas y no se saltan."
+- FRONTEND (web + CLI) pide; no toca BD. API valida y delega; no tiene SQL ni reglas. BACK decide; puro, sin HTTP ni SQL. ORM guarda; sin reglas de negocio.
+- Ejemplo concreto: tocas un boleto → POST /api/compras (API) → ServicioCompra (BACK) → RepoCompras (ORM) → commit. Cada capa solo conoce la de adentro.
+- fabrica.py: se arma todo en un lugar; RepositorioMemoria es drop-in del repo SQL → app sin BD y tests fáciles.
+- Atomicidad: Database.transaccion() BEGIN IMMEDIATE / SAVEPOINT / COMMIT / ROLLBACK. Una compra, o todo o nada. (Esto es clave para el "dinero real".)
 
-💰 E · Dinero real + recibo autogenerado
-Decir:
-- Decimal, COP entero, sin centavos, formato_cop, redondeo; reconciliación rifa/meta + reverso; total_pagado histórico; pagos persistidos + referencia.
-- Recibo se crea solo al aprobar; persistido; numero R-######, total, moneda, snapshot, código verificable, anulado; JSON / HTML imprimible→PDF / TXT / lista; botón 🧾.
-- ServicioFinanzas: GET /api/ingresos + .csv; pestaña 💰; recaudado/objetivo/%/bruto/reembolsado/pendiente; pagos por estado; vendidos; ingresos_por_metodo; recibos. Sin inventar datos.
-Mostrar: recibo HTML→print; pestaña Ingresos; descargar CSV.
-Preguntas: "¿Dinero real = pasarela?" → no, contabilidad precisa + recibo; conectar pasarela sustituye Pago. "¿Cómo auditan?" → pagos persistidos + recibo + CSV + reversos.
+[si hay tiempo] mencionar que docs/02 y esquemas/E01 tienen el diagrama.
 
-🖥️ F · Interfaces
-Decir:
-- Web SPA real (no mock): fetch, textContent, estados, login token, roles, TABS_ADMIN, hero/meta, toasts, persistente; todo verificado sin errores de consola.
-- Flujo de usuario paso a paso (F1b).
-- CLI 1–10+0; misma Api.
-- API ~20 endpoints; Bearer; CORS; errores; /api/salud; estáticos; ENDPOINTS.
-Mostrar: pestañas; recibo; ingresos; CLI; servidor.py::RUTAS.
-Preguntas: "¿Frontend llama BACK directo?" → no, solo API. "¿Cómo saben el rol en UI?" → /api/auth/me, ocultar pestañas; igual se valida en servidor.
+🅲 Sección C — Modelo de dominio
+Habla así:
+"El corazón es chiquito y claro: 9 entidades + 8 estados. Nada raro."
+- Entidades: Usuario, Rifa, Boleto, Compra, Pago, Sorteo, MetaRecaudacion, Reporte, Comprobante. dataclass, reglas puras, sin SQL.
+- Enums: EstadoBoleto, EstadoPago, EstadoCompra, EstadoRifa, MetodoPago, RolUsuario, EstadoSorteo, TipoReporte.
+- Máquina de estados con ejemplo #05: DISPONIBLE→APARTADO→VENDIDO; si no paga, APARTADO→DISPONIBLE (30 min); cancelar, VENDIDO→DISPONIBLE. Pago: PENDIENTE→APROBADO/RECHAZADO, reembolso. Transición inválida = error.
+- Compra.total_pagado guarda lo cobrado; el total no se recalcula si cambia un precio. Comprobante = recibo persistente con snapshot.
 
-🗄️ G · Persistencia
-Decir:
-- SQLite real, 10 tablas; WAL; :memory:; rifa.db; memoria alternativa; siembra rifa.db.
-- FK · UNIQUE(rifa_id,numero) · UNIQUE(correo) · CHECK · índices · parámetros · whitelist · atómico · migración ALTER TABLE.
-Mostrar: orm/database.py::SCHEMA, orm/repositorios.py.
-Preguntas: "¿Cómo evitan duplicar número?" → UNIQUE + dominio + transacción. "¿Inyección SQL?" → no. "¿Migrar?" → _migrar, notar versión1→2 borrar rifa.db.
+🅳 Sección D — Flujo de compra
+Habla así:
+"Veamos qué pasa cuando alguien compra un boleto. Es simple de decir y estricto por dentro."
+1. Llega POST /api/compras o POST /api/boletos/{id}/comprar.
+2. Se valida: usuario existe; no ids repetidos; misma rifa; estado DISPONIBLE o APARTADO por el mismo usuario; no VENDIDO.
+3. Reserva DISPONIBLE→APARTADO; crea Compra PENDIENTE + Pago PENDIENTE.
+4. Aprobar pago: APARTADO→VENDIDO, abona rifa y meta, emite recibo. (Con auto_aprobar=false, queda pendiente para que el organizador lo apruebe/rechace.)
+5. COMMIT atómico.
+- Comprar UN boleto (lo pediste): POST /api/boletos/{id}/comprar {usuario_id,metodo} → {compra, pago, comprobante}.
+- Cancelar: ANULADA, libera boletos, rechaza pago, descuenta recaudación/meta, anula recibo. No doble venta concurrente.
 
-🔐 H · Seguridad
-Decir:
-- PBKDF2 + sal; no texto; tokens HMAC stateless + expiración + sobrevive reinicio; roles; validación; lista blanca; no inyección; textContent; .gitignore; SECRETO_SESION demo→cambiar.
-Mostrar: api/seguridad.py, back/dominio/usuario.py.
-Preguntas: "¿HTTPS?" → no incluido; tras proxy + SECRETO_SESION. "¿Sesiones en servidor?" → stateless; sin revocación por ahora.
+💰 Sección E — Dinero real + recibo autogenerado
+Habla así:
+"Acá es donde deja de ser maqueta. El dinero se calcula con Decimal, no con float; se reconcilia; y cada venta sale con recibo."
+- Precisión: COP entero, sin centavos, formato_cop, redondeo HALF_UP. moneda=COP. total_pagado histórico.
+- Reconciliación en vivo (ejemplo +$50.000 → cancelar): recaudado 0→50k→0, meta 0→50k→0, boleto→VENDIDO→DISPONIBLE, pago→APROBADO→RECHAZADO, recibo +1→ANULADO. Pagos persistidos + referencia = auditoría.
+- Recibo (Comprobante): se crea solo; numero R-000001, total, rifa, comprador, método, pago_id, código verificable, anulado, snapshot, fecha. JSON / HTML imprimible→PDF / TXT / lista. recibo.html tiene botón imprimir→PDF. Botón 🧾.
+- Administración de ingresos (ServicioFinanzas): GET /api/ingresos, GET /api/ingresos.csv, pestaña 💰. recaudado, meta, %, bruto, reembolsado, pendiente, pagos por estado, vendidos, recibos, por método, tabla de pagos, CSV contable, recibos. No inventa datos.
 
-✅ I · Calidad
-Decir: 36 pruebas unittest (dominio/servicios/SQLite/API/finanzas/recibo/atomicidad/seguridad); sin pytest; pyproject, LICENSE, empaquetado; rifa.py; python -m rifa_app; docs.
-Mostrar: python -B -m unittest discover -s tests -v.
-Preguntas: "¿Qué no prueban?" → no 100% cobertura; no E2E móvil; no contra pasarela real.
+🖥️ Sección F — Interfaces
+Habla así:
+"Tres formas de usar la misma app, y todas pasan por la misma Api."
+- Web real (no mock): SPA responsive, fetch, textContent, login, roles, barra de meta, toasts, error visible, persiste. Pestañas 🔢🛒📄 + organizador 💳💰📊🎉➕. Flujo paso a paso en slide. Verificada sin errores de consola.
+- CLI: python rifa.py --cli, opciones 1–10 + 0, errores sin romper.
+- API: ~20 endpoints REST JSON + Bearer + CORS + /api/salud + estáticos; 400/401/403/404/409. Frontend no salta capas.
 
-▶️ J · Demo en vivo (guion mínimo)
-1. python rifa.py (rifa demo + cuentas).
-2. Tablero → ver 40; estados.
-3. Login cliente → comprar un boleto (#05) → pago APROBADO.
-4. 🧾 Recibo → abrir HTML → imprimir→PDF; mostrar código R-000001.
-5. Login organizador → 💰 Ingresos (recaudado 50.000; por método; pago) → Descargar CSV.
-6. (opcional) comprar con pago pendiente → 💳 aprobar/rechazar.
-7. 🎉 Sorteo → ganador único; rifa FINALIZADA; no se puede re-sortear.
-8. Cancelar compra → reembolso + boleto liberado + recibo ANULADO.
-Tener listo: tests verde; rifa.db limpio; no depender de internet.
+Ejemplos mínimos: curl .../api/salud; POST /api/auth/login; POST /api/boletos/1/comprar {usuario_id:2}; GET /api/comprobantes/1/recibo.html; GET /api/ingresos.csv (con token).
 
-⚖️ K · Alcances y limitaciones + roadmap
-Decir: sin inflar. Ver ALCANCES_Y_LIMITACIONES.md. Cuadro A/B/G/H/I/F. Limitaciones (pago simulado, correo/QR/PDF, SQLite, HTTPS, no móvil, no i18n, no CI...). Roadmap.
-Cierre: "La arquitectura y la corrección están hechas; lo pendiente es de infraestructura y proveedores externos, no de reglas de negocio."
+🗄️ Sección G — Persistencia
+Habla así:
+"No es un diccionario en memoria disfrazado. Es SQLite real con integridad."
+- 10 tablas (+ compra_boletos de unión). rifa.db, WAL, :memory:, semilla, ignorado en Git, memoria alternativa.
+- FK + ON DELETE CASCADE · UNIQUE(rifa_id,numero) + UNIQUE(correo) · CHECK · índices · parámetros · whitelist · sin inyección · atómico · migración ALTER TABLE · RLock.
+- RepositorioSQL genérico (9 repos); RepositorioMemoria intercambiable.
 
-Preguntas Q&A finales (preparar)
-- ¿Es dinero real? Contabilidad precisa Decimal + reconciliación + recibo verificable; no mueve fondos; pasarela es siguiente paso.
-- ¿Cómo evitan vender dos veces? Transacción + estado + UNIQUE(rifa_id,numero) + BEGIN IMMEDIATE.
-- ¿Cancelar reembolsa? Sí: ANULADA, libera, rechaza pago, descuenta rifa/meta, anula recibo.
-- ¿Recibo es válido? Persistido, numerado, verificable por código; HTML imprimible→PDF; se anula si se cancela.
-- ¿Escalable? SQLite single-host hoy; arquitectura permite cambiar ORM sin tocar BACK; roadmap PostgreSQL.
-- ¿Seguridad? PBKDF2, HMAC tokens, roles, validación, sin inyección; pendiente HTTPS/2FA; no es banco.
-- ¿Por qué sin dependencias? corre en cualquier PC; menos fragilidad; claridad didáctica.
-- ¿Cuánto está probado? 36 pruebas; qué falta (no externo).
-- ¿Cómo se reparte el trabajo? secciones A–K independientes (esta hoja).
+🔐 Sección H — Seguridad
+Habla así:
+"No prometemos banco, pero tampoco dejamos la puerta abierta."
+- PBKDF2-HMAC-SHA256 + sal, compare_digest, nunca texto, mínimo 6.
+- Token HMAC-SHA256 firmado, expiración, stateless, sobrevive reinicio, Bearer.
+- Roles; organizador en pagos/crear/sorteo/ingresos; /api/usuarios no da rol admin; UI oculta admin pero servidor igual valida.
+- Validación + lista blanca + actualizar conocido; no inyección; textContent; .gitignore. SECRETO_SESION demo. Sin HTTPS/revocación/2FA por defecto (roadmap). 
 
-Anexo: comandos
+✅ Sección I — Calidad
+Habla así:
+"Cuando decimos 'funciona', hay pruebas. 36."
+- unittest, sin pytest. Dominio · servicios · SQLite↔memoria · no-doble-venta · cancelación reembolsa · pago no 2 veces · sorteo único · recibo · ingresos · Decimal · whitelist · API HTTP real (roles/errores/JSON/CSV/recibo) · estáticos · CORS.
+- python -B -m unittest discover -s tests -v.
+- pyproject, LICENSE, .gitignore, pip install -e ., python -m rifa_app, rifa.py/run.bat/run.ps1, main_demo, test_final, empaquetado ZIP, docs, 4 SVG, .txt + .pptx + .html derivados.
+
+▶️ Sección J — Demo en vivo (guion mínimo, calmado)
 powershell
-python rifa.py                 # web :8000 (rifa demo + cuentas)
-python rifa.py --cli           # terminal
+python rifa.py                                   # web :8000 (siembra rifa + cuentas)
+python -B -m unittest discover -s tests -q       # 36 OK
+
+Cuentas demo: organizador@rifa.test / cliente@rifa.test, clave rifa2026. No hace falta internet.
+1. Abrir web → rifa demo, 40 boletos, meta.
+2. Login cliente → comprar un boleto (#05, $50.000) → APROBADO.
+3. 🧾 Recibo R-000001 → imprimir→PDF; mostrar código + snapshot.
+4. Login organizador → 💰 Ingresos (50.000, por método, pago) → CSV.
+5. (opcional) pago pendiente → 💳 aprobar/rechazar.
+6. 🎉 Sorteo → ganador único; FINALIZADA; no re-sortear.
+7. Cancelar → ANULADA + reembolso + boleto libre + recibo ANULADO.
+Tener listo: tests verde, rifa.db limpio, navegador, paciencia. 😊
+
+⚖️ Sección K — Alcances, limitaciones y roadmap (sé sincero)
+Habla así:
+"Vamos a ser honestos, que es lo que más valoramos."
+Sí: arquitectura real · negocio completo · persistencia + transacciones · web + CLI + API · dinero real + reconciliación · recibo · ingresos + CSV · seguridad · 36 tests · sin dependencias · docs.
+No (todavía):
+- Pago simulado, no pasarela bancaria. Correo/QR/PDF simulados (recibo HTML real; QR=código; PDF vía navegador; sin SMTP).
+- SQLite single-host, migración ligera, sin PostgreSQL/pool, sin migraciones versionadas.
+- Sin HTTPS, revocación, 2FA, rate limiting, auditoría de accesos; SECRETO_SESION demo; CORS *. No es banco.
+- Sin móvil nativa, i18n, CI/CD/contenedor; cobertura no 100%; VENDEDOR sin flujo; sin foto/video del premio.
+Roadmap: pasarela real + webhook idempotente · PDF binario + QR imagen + correo + notificar · ledger/auditoría · migraciones + pool + PostgreSQL + OpenAPI · HTTPS + revocación + 2FA + secretos + rate limit · CI/CD + contenedor + i18n + móvil + WCAG.
+Detalle en ALCANCES_Y_LIMITACIONES.md.
+
+Cierre (1 min)
+"Resumiendo: una rifa real, 4 capas limpias, dinero reconciliado, recibo automático, ingresos administrables, seguro, probado, sin dependencias. Y lo que falta está dicho claro. ¿Preguntas?"
+Luego abrir Q&A. Tener a mano README, docs, esquemas, ALCANCES_Y_LIMITACIONES.md.
+
+Q&A probable (con respuesta natural, no formal)
+- "¿Es dinero real?" — Contabilidad Decimal, reconciliada, persistida + recibo verificable. No mueve fondos bancarios; la pasarela es un siguiente paso que se conecta sin tocar el resto.
+- "¿Cómo evitan vender dos veces?" — Transacción + estado + UNIQUE(rifa_id,numero) + BEGIN IMMEDIATE.
+- "¿Cancelar reembolsa?" — Sí: ANULADA, libera, rechaza pago, descuenta recaudación/meta, anula recibo.
+- "¿El recibo es válido?" — Persistido, numerado, verificable por código; HTML→PDF; se anula si cancelas.
+- "¿Escala?" — SQLite single-host hoy; arquitectura permite cambiar ORM sin tocar BACK; roadmap PostgreSQL.
+- "¿Seguro?" — PBKDF2 + HMAC + roles + validación + no inyección; pendiente HTTPS/2FA; no es banco. Token demo → cambiar.
+- "¿Sin dependencias?" — App sí; python-pptx es opcional solo para regenerar el .pptx, no para correr.
+- "¿Qué no prueban?" — No 100% cobertura, no externo real.
+- "¿Cómo reparto?" — Secciones A–K (esta hoja).
+
+Versión corta (si hay poco tiempo, ~5 min, puede 1 persona)
+Portada → A (1 frase) → B (diagrama + atomicidad) → C (ejemplo #05) → D + E (comprar-uno + recibo + cancelar + ingresos) → I (36 tests) → J (demo 3 pasos) → K (1 limitación + roadmap) → preguntas.
+
+Anexo · Comandos
+powershell
+python rifa.py                                  # web :8000
+python rifa.py --cli                            # terminal
 python rifa.py --puerto 8001
-python -B -m unittest discover -s tests -v   # 36 OK
+python -B -m unittest discover -s tests -v      # 36 OK
 python -B ./src/main_demo.py
-python -B scripts/empaquetar.py
+python -m pip install -e .[pptx]
+python scripts/regenerar_presentacion.py        # .txt + .pptx + .html + ZIP
+python scripts/md_a_txt.py presentacion docs README.md
 
 Cuentas demo: organizador@rifa.test / cliente@rifa.test, clave rifa2026.

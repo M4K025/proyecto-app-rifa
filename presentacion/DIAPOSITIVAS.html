@@ -1,177 +1,69 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rifa App — Presentación</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Rifa App — Presentación</title>
 <style>
-  :root{--morado:#7C5CBF;--morado-dark:#6D28D9;--bg:#FAF7FF;--text:#3B3345;--muted:#8B8399;--borde:#E6DFF7}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
-  .barra{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--morado),#db2777);z-index:10;transition:width .25s}
-  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:7vh 8vw;overflow:auto}
-  .slide.activa{display:flex;animation:entrar .25s ease}
-  @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .slide.lead{align-items:center;text-align:center;background:linear-gradient(135deg,#ede9fe,#e9d5ff 45%,#ffc8dd)}
-  h1{color:var(--morado-dark);font-size:clamp(1.8rem,4vw,3rem);margin:.2em 0}
-  h2{color:var(--morado);font-size:clamp(1.3rem,2.4vw,1.9rem);margin:.3em 0 .6em;border-bottom:3px solid var(--borde);padding-bottom:.3em}
-  h3{color:var(--morado-dark);margin:.8em 0 .3em}
-  p,li{font-size:clamp(.95rem,1.5vw,1.2rem);line-height:1.5}
-  code{background:#EDE9FE;padding:1px 6px;border-radius:6px;font-size:.9em}
-  pre{background:#211a33;color:#e9d5ff;border-radius:12px;padding:16px;overflow:auto;font-size:.85rem;line-height:1.45}
-  table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff;border-radius:12px;overflow:hidden}
-  th{background:#EDE9FE;color:var(--morado-dark);text-align:left;padding:9px}
-  td{padding:9px;border-top:1px solid var(--borde)}
-  ul{margin:.3em 0;padding-left:1.2em}
-  .muted{color:var(--muted)}
-  .badge{display:inline-block;background:#fff;border:1.5px solid var(--morado);color:var(--morado-dark);border-radius:999px;padding:3px 12px;font-weight:700;font-size:.8rem;margin:3px}
-  .footer{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;font-size:.8rem;color:var(--muted);background:rgba(250,247,255,.85);border-top:1px solid var(--borde)}
-  .nav{display:flex;gap:8px}
-  button{border:1px solid var(--borde);background:#fff;color:var(--morado-dark);border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:600}
-  button:hover{background:#EDE9FE}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
-  .card{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px}
-  @media print{.footer,.barra{display:none}.slide{position:relative;display:flex!important;page-break-after:always;min-height:100vh}body{overflow:auto}}
-</style>
-</head>
-<body>
-<div class="barra" id="progreso"></div>
-<main id="slides"></main>
-<div class="footer">
-  <span>🎟️ Rifa App · POO · 4 capas · v2.1</span>
-  <span><span id="contador">1</span>/<span id="total"></span></span>
-  <span class="nav"><button onclick="ir(-1)">◀</button><button onclick="ir(1)">▶</button><button onclick="window.print()">🖨️</button></span>
-</div>
+:root{--morado:#7C5CBF;--morado-dark:#6D28D9;--bg:#FAF7FF;--text:#3B3345;--muted:#8B8399;--borde:#E6DFF7}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+.barra{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--morado),#db2777);z-index:10;transition:width .25s}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:6vh 7vw;overflow:auto}
+.slide.activa{display:flex;animation:e .25s ease}@keyframes e{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide.lead{align-items:center;text-align:center;background:linear-gradient(135deg,#ede9fe,#e9d5ff 45%,#ffc8dd)}
+h1{color:var(--morado-dark);font-size:clamp(1.7rem,3.6vw,2.7rem);margin:.15em 0}
+h2{color:var(--morado-dark);font-size:clamp(1.25rem,2.4vw,1.9rem);margin:.25em 0 .4em;padding-bottom:.3em;border-bottom:3px solid var(--morado)}
+.eyebrow{color:var(--morado);font-weight:800;font-size:.78rem;letter-spacing:.12em;margin-bottom:6px}
+p,li{font-size:clamp(.95rem,1.45vw,1.15rem);line-height:1.55}
+code{background:#EDE9FE;padding:1px 6px;border-radius:6px;font-size:.88em}
+pre{background:#211a33;color:#e9d5ff;border-radius:12px;padding:14px;overflow:auto;font-size:.82rem;line-height:1.45;white-space:pre-wrap;margin-top:12px}
+ul{margin:.3em 0;padding-left:1.15em}.muted{color:var(--muted)}
+.slide:not(.lead){border-left:8px solid var(--morado-dark);padding-left:calc(7vw - 8px)}
+.slide:not(.lead)::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--morado-dark),#db2777)}
+.card{background:#fff;border:1.5px solid #E9D5FF;border-radius:16px;padding:20px 24px;margin-top:12px;flex:1;overflow:auto;box-shadow:0 8px 26px rgba(109,40,217,.07)}
+.card ul{margin:.1em 0}
+.card pre{background:#211a33}
+.footer{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:9px 16px;font-size:.78rem;color:var(--muted);background:rgba(250,247,255,.88);border-top:1px solid var(--borde)}
+button{border:1px solid var(--borde);background:#fff;color:var(--morado-dark);border-radius:10px;padding:5px 11px;cursor:pointer;font-weight:600}.nav{display:flex;gap:7px}
+@media print{.footer,.barra{display:none}.slide{position:relative;display:flex!important;page-break-after:always;min-height:100vh}body{overflow:auto}}
+</style></head><body><div class="barra" id="progreso"></div><main id="slides">
+<section class="slide lead"><div class="eyebrow">PORTADA</div><h1>🎟️ Rifa App</h1><p>Rifa benéfica, hecha en serio, con POO de 4 capas.<br>Meta $2.000.000 COP · 40 boletos 00–39 · $50.000 c/u · premio en efectivo<br>Python 3 · sin instalar nada · SQLite · API HTTP/JSON · web + CLI<br>Dinero real · recibo automático · ingresos · 36 pruebas<br>python rifa.py → http://127.0.0.1:8000</p></section>
+<section class="slide lead"><div class="eyebrow">A — VISIÓN</div><h1>🅰️ A · Visión</h1><p>¿Qué problema resuelve?</p></section>
+<section class="slide"><div class="eyebrow">A — VISIÓN</div><h2>A · El problema</h2><div class="card"><ul><li>Las rifas se organizan con papel, Excel, WhatsApp y salen peleas:</li><li>se reserva dos veces el mismo número</li><li>no se sabe quién pagó, ni cuánto, ni por qué método</li><li>recibos a mano · sorteo sin rastro</li><li>Rifa App lo ordena: un número, una venta; todo queda registrado.</li></ul></div></section>
+<section class="slide"><div class="eyebrow">A — VISIÓN</div><h2>A · La rifa</h2><div class="card"><ul><li>40 boletos 00–39 · $50.000 c/u · premio $2.000.000 en efectivo</li><li>meta visible con barra de progreso · números limitados → nada se sobrevende</li><li>A · Qué es</li><li>app real (no maqueta) + proyecto POO 4 capas</li><li>sin dependencias · offline</li><li>⚠️ pago simulado: contabilidad precisa + recibo, no mueve plata bancaria</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">B — ARQUITECTURA</div><h1>🅱️ B · Arquitectura 4 capas</h1><p>FRONTEND → API → BACK → ORM</p></section>
+<section class="slide"><div class="eyebrow">B — ARQUITECTURA</div><h2>B · Las 4 capas</h2><div class="card"><ul><li>FRONTEND no toca BD · API no tiene SQL/reglas · BACK no sabe HTTP · ORM no tiene reglas</li><li>no se saltan capas · como un restaurante: salón no cocina, cocina no cobra</li></ul><pre>FRONTEND (web + CLI) → API (DTO + Api + HTTP + auth) → BACK (dominio + servicios) → ORM (SQLite)</pre></div></section>
+<section class="slide"><div class="eyebrow">B — ARQUITECTURA</div><h2>B · Dos ideas clave</h2><div class="card"><ul><li>fabrica.py arma todo en un lugar · RepositorioMemoria drop-in del repo SQL</li><li>transaccion(): BEGIN IMMEDIATE / SAVEPOINT / COMMIT / ROLLBACK</li><li>una compra, o todo o nada</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">C — DOMINIO</div><h1>🅲 C · Dominio</h1><p>9 entidades · 8 enums · máquinas de estado</p></section>
+<section class="slide"><div class="eyebrow">C — DOMINIO</div><h2>C · 9 entidades</h2><div class="card"><ul><li>Usuario · Rifa · Boleto · Compra · Pago · Sorteo · MetaRecaudacion · Reporte · Comprobante</li><li>dataclass, reglas puras, sin SQL · Compra.total_pagado histórico · Comprobante = recibo</li><li>C · 8 estados</li><li>EstadoBoleto · EstadoPago · EstadoCompra · EstadoRifa · MetodoPago · RolUsuario · EstadoSorteo · TipoReporte</li></ul></div></section>
+<section class="slide"><div class="eyebrow">C — DOMINIO</div><h2>C · Máquina de estado (#05)</h2><div class="card"><ul><li>Boleto: DISPONIBLE→APARTADO→VENDIDO · APARTADO→DISPONIBLE · cancelar VENDIDO→DISPONIBLE</li><li>Pago: PENDIENTE→APROBADO/RECHAZADO · reembolso · Compra: PENDIENTE→CONFIRMADA→ANULADA</li><li>Rifa: ACTIVA→FINALIZADA/CANCELADA · sorteo→FINALIZADA</li><li>transición inválida = error (no re-pagar, no recomprar VENDIDO, no re-sortear…)</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">D — FLUJO DE COMPRA</div><h1>🅳 D · Compra real</h1><p>reservar → pagar → recibo → cancelar</p></section>
+<section class="slide"><div class="eyebrow">D — FLUJO DE COMPRA</div><h2>D · Comprar (camino feliz)</h2><div class="card"><ul><li>POST /api/compras o POST /api/boletos/{id}/comprar</li><li>valida (usuario, no duplicados, misma rifa, estado libre)</li><li>reserva DISPONIBLE→APARTADO + Compra/Pago PENDIENTE</li><li>aprobar →VENDIDO + abona rifa/meta + emite recibo → commit atómico</li><li>Comprar UN boleto: POST /api/boletos/{id}/comprar {usuario_id,metodo} → {compra,pago,comprobante}</li></ul></div></section>
+<section class="slide"><div class="eyebrow">D — FLUJO DE COMPRA</div><h2>D · Pago + cancelar</h2><div class="card"><ul><li>auto_aprobar=false → PENDIENTE; organizador aprueba/rechaza</li><li>cancelar → ANULADA, libera boletos, rechaza pago, descuenta recaudación/meta, anula recibo</li><li>no doble venta concurrente</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">E — DINERO + RECIBO</div><h1>💰 E · Dinero real + recibo</h1></section>
+<section class="slide"><div class="eyebrow">E — DINERO + RECIBO</div><h2>E · Dinero real</h2><div class="card"><ul><li>Decimal, COP entero, sin centavos, formato_cop</li><li>reconcilia: +$50.000 al comprar → -$50.000 al cancelar; rifa + meta</li><li>persistido + referencia + estado = auditoría · total_pagado histórico</li></ul></div></section>
+<section class="slide"><div class="eyebrow">E — DINERO + RECIBO</div><h2>E · Recibo autogenerado</h2><div class="card"><ul><li>se crea solo; numero R-000001, total, rifa, comprador, método, código verificable, anulado, snapshot</li><li>JSON · HTML imprimible→PDF · TXT · GET /api/comprobantes/... · botón 🧾</li></ul></div></section>
+<section class="slide"><div class="eyebrow">E — DINERO + RECIBO</div><h2>E · Administración de ingresos</h2><div class="card"><ul><li>GET /api/ingresos · GET /api/ingresos.csv · pestaña 💰</li><li>recaudado, meta, %, bruto, reembolsado, pendiente, pagos por estado, vendidos, recibos</li><li>por método + tabla de pagos + CSV contable · sin inventar datos</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">F — INTERFACES</div><h1>🖥️ F · Interfaces</h1></section>
+<section class="slide"><div class="eyebrow">F — INTERFACES</div><h2>F · Web (real, no mock)</h2><div class="card"><ul><li>🔢 Tablero · 🛒 Comprar · 📄 Mis compras + recibo · login</li><li>organizador: 💳 Pagos · 💰 Ingresos · 📊 Reporte · 🎉 Sorteo · ➕ Crear rifa</li><li>fetch, textContent, barra de meta, roles · sin errores</li></ul></div></section>
+<section class="slide"><div class="eyebrow">F — INTERFACES</div><h2>F · CLI + API</h2><div class="card"><ul><li>CLI: python rifa.py --cli, 1–10 + 0, errores sin romper</li><li>API: ~20 endpoints REST JSON + Bearer + CORS + /api/salud; 400/401/403/404/409; misma Api</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">G — PERSISTENCIA</div><h1>🗄️ G · Persistencia</h1></section>
+<section class="slide"><div class="eyebrow">G — PERSISTENCIA</div><h2>G · SQLite, 10 tablas</h2><div class="card"><ul><li>usuarios · rifas · boletos · compras · compra_boletos · pagos · sorteos · metas · reportes · comprobantes</li><li>FK · UNIQUE(rifa_id,numero) + UNIQUE(correo) · CHECK · índices</li><li>parámetros + whitelist (sin inyección) · atómico · migración · WAL · :memory:</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">H — SEGURIDAD</div><h1>🔐 H · Seguridad</h1></section>
+<section class="slide"><div class="eyebrow">H — SEGURIDAD</div><h2>H · Medidas</h2><div class="card"><ul><li>PBKDF2 + sal; compare_digest; nunca texto</li><li>token HMAC firmado, expiración, stateless, Bearer</li><li>roles; organizador en operaciones sensibles; no admin por API pública</li><li>validación + lista blanca; no inyección; textContent; .gitignore</li><li>SECRETO_SESION demo → cambiar; sin HTTPS/revocación/2FA por defecto</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">I — CALIDAD</div><h1>✅ I · Calidad</h1></section>
+<section class="slide"><div class="eyebrow">I — CALIDAD</div><h2>I · 36 pruebas + entregable</h2><div class="card"><ul><li>unittest: dominio, servicios, SQLite↔memoria, no-doble-venta, cancelación reembolsa, sorteo único, recibo, ingresos, Decimal, API HTTP (roles/errores/JSON/CSV)</li><li>python -B -m unittest discover -s tests -v</li><li>pyproject, LICENSE, pip install -e ., python -m rifa_app, rifa.py/run.*, ZIP, .md→.txt/.pptx/.html, 4 SVG</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">J — DEMO</div><h1>▶️ J · Demo</h1></section>
+<section class="slide"><div class="eyebrow">J — DEMO</div><h2>J · Correr + flujo</h2><div class="card"><ul><li>cuentas: organizador@rifa.test / cliente@rifa.test, rifa2026 · no hace falta internet</li><li>login cliente → comprar-uno (#05) → APROBADO</li><li>🧾 recibo → imprimir→PDF</li><li>login organizador → 💰 ingresos + CSV → 💳 pago → 🎉 sorteo → cancelar + reembolso</li></ul><pre>python rifa.py                                   # web :8000
+python -B -m unittest discover -s tests -q       # 36 OK</pre></div></section>
+<section class="slide lead"><div class="eyebrow">K — ALCANCES Y LIMITACIONES</div><h1>⚖️ K · Alcances y limitaciones</h1></section>
+<section class="slide"><div class="eyebrow">K — ALCANCES Y LIMITACIONES</div><h2>K · Sí… y no</h2><div class="card"><ul><li>Sí: arquitectura real · negocio · transacciones · web+CLI+API · dinero real + reconciliación · recibo · ingresos+CSV · seguridad · 36 tests · sin dependencias.</li><li>No (aún):</li><li>pago simulado, no pasarela bancaria</li><li>correo/QR/PDF simulados · recibo HTML real</li><li>SQLite single-host · sin HTTPS/revocación/2FA/auditoría · SECRETO_SESION demo</li><li>sin móvil nativa · i18n · CI/contenedor · no 100% cobertura</li></ul></div></section>
+<section class="slide"><div class="eyebrow">K — ALCANCES Y LIMITACIONES</div><h2>K · Roadmap</h2><div class="card"><ul><li>pasarela real + webhook idempotente · PDF binario + QR imagen + correo + notificar · ledger/auditoría · migraciones + pool + PostgreSQL + OpenAPI · HTTPS + revocación + 2FA + secretos + rate limit · CI/CD + contenedor + i18n + móvil + WCAG</li></ul></div></section>
+<section class="slide lead"><div class="eyebrow">K — ALCANCES Y LIMITACIONES</div><h1>🎉 Gracias</h1><p>Rifa App — POO · 4 capas · dinero real · recibo automático.<br>python rifa.py · repartan secciones · GUION.md</p></section>
+<section class="slide lead"><div class="eyebrow">— REPARTO POR SECCIONES</div><h1>🧩 Repartan secciones</h1><p>(independiente de cuántos sean)</p></section>
+<section class="slide"><div class="eyebrow">— REPARTO POR SECCIONES</div><h2>A–K</h2><div class="card"><ul><li>A Visión  ·  B Arquitectura  ·  C Dominio  ·  D Compra</li><li>E Dinero+recibo  ·  F Interfaces  ·  G Persistencia  ·  H Seguridad</li><li>I Calidad  ·  J Demo  ·  K Alcances+roadmap  ·  Guion GUION.md</li><li>1 persona → todo · 2 → (A,B,C,K)+(D,E,F,G,H,I,J) · 3+ → por tema · J y K siempre con quien exponga.</li></ul></div></section>
+</main><div class="footer"><span>🎟️ Rifa App · POO 4 capas · v2.1</span><span><span id="c">1</span>/<span id="t"></span></span><span class="nav"><button onclick="ir(-1)">◀</button><button onclick="ir(1)">▶</button><button onclick="window.print()">🖨️</button></span></div>
 <script>
-const slides = [
-  {lead:true, html:`<h1>🎟️ Rifa App</h1><p><b>POO · 4 capas · dinero real · recibo autogenerado</b></p>
-    <div><span class="badge">Meta $2.000.000 COP</span><span class="badge">40 boletos $50.000</span><span class="badge">Python 3 · solo stdlib</span><span class="badge">SQLite</span><span class="badge">36 pruebas ✓</span></div>
-    <p class="muted"><code>python rifa.py</code> → http://127.0.0.1:8000</p>`},
-
-  {lead:true, html:`<h1>🅰️ Sección A — Visión y propósito</h1><p class="muted">¿Qué problema resuelve y para qué sirve?</p>`},
-  {html:`<h2>A1 · El problema</h2><ul><li>Rifas organizadas en <b>papel, Excel, WhatsApp</b>.</li><li>Boletos repetidos, <b>recaudación no conciliada</b>, recibos manuales, <b>sorteo opaco</b>.</li><li>Falta <b>control de ingresos reales</b> y <b>comprobante confiable</b>.</li></ul>`},
-  {html:`<h2>A2 · La rifa</h2><ul><li><b>40 boletos</b> 00–39 · <b>$50.000</b> c/u · meta <b>$2.000.000 en efectivo</b>.</li><li>Números limitados → <b>no se puede sobrevender</b>.</li></ul>
-    <h3>A3 · Qué es el software</h3><ul><li>App <b>real</b>, no maqueta: persistencia, transacciones, autenticación, roles, reportes, recibos.</li><li>Propósito dual: <b>proyecto académico POO 4 capas</b> + <b>herramienta usable</b>.</li><li><b>Sin dependencias externas</b> (Python 3.10+).</li></ul>`},
-
-  {lead:true, html:`<h1>🅱️ Sección B — Arquitectura de 4 capas</h1>`},
-  {html:`<h2>B1 · FRONTEND → API → BACK → ORM</h2><pre> FRONTEND (web SPA + CLI)
-   │  HTTP/JSON (fetch) o llamada directa
-   ▼
- API (DTO + fachada Api + HTTP + seguridad)
-   │  delega
-   ▼
- BACK (dominio puro + 8 servicios transaccionales)
-   │  persiste
-   ▼
- ORM (SQLite: Database + 9 repos + memoria)
-   ▼
- rifa.db (10 tablas · FK · UNIQUE · CHECK · índices)</pre>`},
-  {html:`<h2>B2 · Regla de dependencias</h2><table><tr><th>Capa</th><th>Puede</th><th>No puede</th></tr>
-    <tr><td><b>FRONTEND</b></td><td>API</td><td>BACK, ORM, SQL</td></tr>
-    <tr><td><b>API</b></td><td>BACK</td><td>SQL, UI, reglas</td></tr>
-    <tr><td><b>BACK</b></td><td>dominio↔servicios, ORM</td><td>HTTP, UI, SQL</td></tr>
-    <tr><td><b>ORM</b></td><td>dominio</td><td>servicios, UI, reglas</td></tr></table><p><b>No se saltan capas.</b></p>`},
-  {html:`<h2>B3 · Composition root + atomicidad</h2><ul><li><code>fabrica.py</code>: repos → servicios → <code>Api</code>. Una sola forma de crear la app.</li>
-    <li><code>Database.transaccion()</code>: <b>BEGIN IMMEDIATE / SAVEPOINT / COMMIT / ROLLBACK</b>.</li><li>Compra = muchas escrituras, <b>o todas o ninguna</b>.</li><li><code>RepositorioMemoria</code> = drop-in del repo SQL.</li></ul>`},
-
-  {lead:true, html:`<h1>🅲 Sección C — Modelo de dominio</h1>`},
-  {html:`<h2>C1 · 9 entidades + C2 · 8 enums</h2><p><b>Entidades:</b> Usuario · Rifa · Boleto · Compra · Pago · Sorteo · MetaRecaudacion · Reporte · Comprobante.</p>
-    <p><b>Enums:</b> RolUsuario · EstadoRifa · EstadoBoleto · EstadoCompra · MetodoPago · EstadoPago · EstadoSorteo · TipoReporte.</p>
-    <p>Reglas puras; <b>sin SQL/HTTP</b>; <code>Compra.total_pagado</code> histórico; <code>Comprobante</code> = recibo persistente.</p>`},
-  {html:`<h2>C3 · Máquinas de estado</h2><ul>
-    <li><b>Boleto:</b> DISPONIBLE→APARTADO→(PAGADO)→VENDIDO · APARTADO→DISPONIBLE · cancelar VENDIDO→DISPONIBLE · RECHAZADO.</li>
-    <li><b>Pago:</b> PENDIENTE→APROBADO/RECHAZADO · APROBADO→RECHAZADO (reembolso).</li>
-    <li><b>Compra:</b> PENDIENTE→CONFIRMADA→ANULADA.</li><li><b>Rifa:</b> ACTIVA→FINALIZADA/CANCELADA; sorteo→FINALIZADA.</li>
-    <li><b>Método:</b> EFECTIVO · TRANSFERENCIA · TARJETA · PSE.</li></ul>`},
-
-  {lead:true, html:`<h1>🅳 Sección D — Flujo de compra real</h1>`},
-  {html:`<h2>D1 · Comprar boleta (carriles)</h2><pre>FRONTEND → POST /api/compras  (o /api/boletos/{id}/comprar)
-API      → valida DTO → delega
-BACK     → verifica usuario, sin duplicados, misma rifa, estado,
-           reserva DISPONIBLE→APARTADO
-BACK     → Compra PENDIENTE + Pago PENDIENTE
-BACK     → aprobar: APARTADO→VENDIDO + abona rifa/meta + emite recibo
-ORM      → COMMIT atómico</pre><p class="muted">No VENDIDO recomprado · no apartado por otro · no multi-rifa · no ids repetidos.</p>`},
-  {html:`<h2>D2 · Comprar UN boleto + recibo</h2><p><code>POST /api/boletos/{id}/comprar {usuario_id,metodo}</code> → <code>comprar_un_boleto</code> → <code>{compra,pago,comprobante}</code>.</p>
-    <h2>D3 · Pago pendiente→aprobado + cancelación</h2><ul><li><code>auto_aprobar=false</code>→PENDIENTE; organizador <code>/api/pagos/{id}/aprobar</code> o rechazar (libera).</li>
-    <li><code>POST /api/compras/{id}/cancelar</code>→ANULADA, libera boletos, rechaza pago, <b>descuenta</b> recaudación/meta, <b>anula recibo</b>.</li></ul>`},
-
-  {lead:true, html:`<h1>💰 Sección E — Dinero real + recibo</h1>`},
-  {html:`<h2>E1 · Dinero real preciso</h2><ul><li><b>Decimal</b> (no float); COP entero; <code>formato_cop</code>; redondeo HALF_UP.</li>
-    <li>Reconciliación: <code>monto_recaudado</code> + <code>monto_actual</code> abonan/revierten; <code>total_pagado</code> histórico; <code>moneda=COP</code>.</li>
-    <li>Pagos persistidos + referencia + estado = pista de auditoría.</li></ul>`},
-  {html:`<h2>E2 · Recibo autogenerado</h2><p>Se crea <b>solo</b> al aprobar el pago. Persistido. Campos: <code>numero R-000001</code>, total, moneda, rifa, comprador, método, pago_id, código verificable, anulado, snapshot, fecha.</p>
-    <p><b>Formatos sin librerías:</b> JSON · <code>recibo.html</code> <b>imprimible→PDF</b> · <code>recibo.txt</code> · lista. Botón 🧾 en Mis compras.</p>`},
-  {html:`<h2>E3 · Administración de ingresos</h2><p><code>ServicioFinanzas</code> · <code>GET /api/ingresos</code> + <code>.csv</code> (organizador) · pestaña 💰.</p>
-    <ul><li>recaudado, objetivo, %, bruto, reembolsado, pendiente.</li><li>pagos aprobados/pendientes/rechazados, vendidos, recibos.</li><li><b>ingresos_por_metodo</b>, tabla de pagos, <b>CSV contable</b>.</li></ul>`},
-
-  {lead:true, html:`<h1>🖥️ Sección F — Interfaces</h1>`},
-  {html:`<h2>F1 · Web SPA (real, no mock)</h2><p>Servida por la API; todo <code>fetch()</code>; <code>textContent</code>; persiste SQLite. Verificada sin errores de consola.</p>
-    <table><tr><th>Pestaña</th><th>Quién</th></tr>
-    <tr><td>🔢 Tablero 00–39 + detalle + apartar + agregar</td><td>todos</td></tr>
-    <tr><td>🛒 Comprar (total, método, auto/pendiente)</td><td>todos</td></tr>
-    <tr><td>📄 Mis compras (cancelar + 🧾 Recibo)</td><td>todos</td></tr>
-    <tr><td>💳 Pagos · 💰 Ingresos · 📊 Reporte · 🎉 Sorteo · ➕ Crear rifa</td><td>organizador</td></tr></table>`},
-  {html:`<h2>F1b · Comprar desde la web</h2><ol><li>(opcional) Iniciar sesión → token firmado.</li><li>Tablero → DISPONIBLE → <b>Agregar a compra</b>/<b>Apartar</b>.</li><li>Comprar → usuario + método + auto/pendiente → <b>Confirmar</b>.</li><li>Mis compras → 🧾 Recibo (HTML→PDF) · Cancelar.</li><li>Organizador: pagos, ingresos+CSV, sorteo, crear rifa.</li></ol>`},
-  {html:`<h2>F2 · CLI</h2><p><code>python rifa.py --cli</code> · opciones 1–10 + 0 · errores sin romper · <b>misma Api</b>.</p>
-    <h2>F3 · API HTTP</h2><p>~20 endpoints REST JSON + Bearer + CORS + estáticos + <code>/api/salud</code>; errores 400/401/403/404/409; catálogo <code>ENDPOINTS</code>.</p>`},
-
-  {lead:true, html:`<h1>🗄️ Sección G — Persistencia real</h1>`},
-  {html:`<h2>G1 · SQLite 10 tablas</h2><p><code>usuarios · rifas · boletos · compras · compra_boletos · pagos · sorteos · metas · reportes · comprobantes</code>.</p><p>WAL · <code>:memory:</code> · <code>rifa.db</code> ignorado · memoria alternativa.</p>
-    <h2>G2 · Integridad + transacciones</h2><ul><li>FK · UNIQUE(rifa_id,numero) · UNIQUE(correo) · CHECK · índices.</li><li>Parámetros + <b>whitelist de columnas</b>.</li><li><b>Atómico</b> · migración <code>ALTER TABLE</code>.</li></ul>`},
-
-  {lead:true, html:`<h1>🔐 Sección H — Seguridad</h1>`},
-  {html:`<h2>H · Medidas</h2><ul><li><b>PBKDF2-HMAC-SHA256</b> + sal; compare_digest; nunca texto.</li><li><b>Token HMAC-SHA256</b>; expiración; stateless; Bearer; sobrevive reinicio.</li>
-    <li><b>Roles</b>; organizador en pagos/crear/sorteo/ingresos/reporte.</li><li><b>Validación</b>; lista blanca; <code>actualizar</code> conocido.</li>
-    <li><b>Sin inyección SQL</b>; <b>frontend seguro</b> <code>textContent</code>; <code>.gitignore</code>; <code>SECRETO_SESION</code> demo.</li></ul>`},
-
-  {lead:true, html:`<h1>✅ Sección I — Calidad</h1>`},
-  {html:`<h2>I · 36 pruebas + entregable</h2><ul><li><b>36 tests unittest</b>: dominio, servicios, SQLite↔memoria, API HTTP, finanzas/recibos, atomicidad, no-doble-venta, cancelación, sorteo, seguridad, whitelist.</li>
-    <li><code>pyproject.toml</code>, <code>pip install -e .</code>, script <code>rifa</code>, <code>LICENSE</code>, <code>python -m rifa_app</code>.</li><li><code>rifa.py/run.bat/run.ps1</code>, demo, humo, empaquetado ZIP.</li><li>README · docs 01–06 · 4 SVG · dossier HTML.</li></ul>`},
-
-  {lead:true, html:`<h1>▶️ Sección J — Demo en vivo</h1>`},
-  {html:`<h2>J1 · Correr + qué mostrar</h2><pre>python rifa.py                              # web :8000
-python rifa.py --cli                        # terminal
-python -B -m unittest discover -s tests -q  # 36 OK</pre>
-    <p><b>Cuentas demo:</b> organizador@rifa.test / cliente@rifa.test · clave <code>rifa2026</code>.</p>
-    <p><b>Flujo:</b> rifa → tablero → login → comprar-uno → 🧾 recibo→PDF → 💰 ingresos+CSV → pago→aprobar → 🎉 sorteo → cancelar+reembolso.</p>`},
-
-  {lead:true, html:`<h1>⚖️ Sección K — Alcances y limitaciones</h1>`},
-  {html:`<h2>K1 · Alcances</h2><p>Arquitectura real · negocio completo · persistencia+integridad+transacciones · web+CLI+API · <b>dinero real + reconciliación</b> · <b>recibo autogenerado</b> · <b>ingresos+CSV</b> · seguridad · 36 tests · sin dependencias.</p>
-    <h2>K2 · Limitaciones</h2><p>Pago simulado · correo/QR/PDF simulados · SQLite single-host · sin HTTPS/revocación/2FA/auditoría · sin app móvil nativa · sin i18n · sin CI/contenedor. Ver <code>ALCANCES_Y_LIMITACIONES.md</code>.</p>`},
-  {html:`<h2>K3 · Roadmap</h2><ul><li>Pasarela real + webhook idempotente.</li><li>Recibo PDF binario + QR imagen + correo + notificar ganador.</li><li>Ledger/auditoría append-only.</li><li>Migraciones + pool + PostgreSQL.</li><li>OpenAPI + /api/v1.</li><li>HTTPS + revocación + 2FA + secretos + rate limiting.</li><li>CI/CD + contenedor + i18n + móvil + WCAG + <code>mypy</code>.</li></ul>`},
-
-  {lead:true, html:`<h1>🎉 Gracias</h1><p><b>Rifa App</b> · POO · 4 capas · dinero real · recibo autogenerado.</p><p class="muted"><code>python rifa.py</code></p>`},
-
-  {lead:true, html:`<h1>🧩 Secciones para repartir</h1><p class="muted">independiente del número de personas; 1 = varias secciones</p>`},
-  {html:`<h2>Secciones disponibles</h2><div class="grid2">
-    <div class="card">A · Visión</div><div class="card">B · Arquitectura</div><div class="card">C · Dominio</div><div class="card">D · Flujo de compra</div>
-    <div class="card">E · Dinero + recibo</div><div class="card">F · Interfaces</div><div class="card">G · Persistencia</div><div class="card">H · Seguridad</div>
-    <div class="card">I · Calidad</div><div class="card">J · Demo</div><div class="card">K · Alcances/Limitaciones + roadmap</div><div class="card">Guion: GUION.md</div></div>`},
-];
-
-let actual = 0;
-const contenedor = document.getElementById('slides');
-slides.forEach((s, i) => { const sec = document.createElement('section'); sec.className = 'slide' + (s.lead ? ' lead' : ''); sec.innerHTML = s.html; contenedor.appendChild(sec); });
-document.getElementById('total').textContent = slides.length;
-function pintar() {
-  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('activa', i === actual));
-  document.getElementById('contador').textContent = actual + 1;
-  document.getElementById('progreso').style.width = (actual / (slides.length - 1) * 100) + '%';
-  if (location.hash !== '#' + (actual + 1)) history.replaceState(null, '', '#' + (actual + 1));
-}
-function ir(delta) { actual = Math.max(0, Math.min(slides.length - 1, actual + delta)); pintar(); }
-document.addEventListener('keydown', (e) => {
-  if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); ir(1); }
-  else if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); ir(-1); }
-  else if (e.key === 'Home') ir(-slides.length); else if (e.key === 'End') ir(slides.length);
-});
-let inicioX = null;
-document.addEventListener('touchstart', (e) => inicioX = e.touches[0].clientX);
-document.addEventListener('touchend', (e) => { if (inicioX===null) return; const dx = e.changedTouches[0].clientX - inicioX; if (Math.abs(dx)>40) ir(dx<0?1:-1); inicioX=null; });
-const inicial = parseInt((location.hash || '').slice(1), 10); if (!isNaN(inicial)) actual = Math.max(0, Math.min(slides.length-1, inicial-1));
-pintar();
-</script>
-</body>
-</html>
+let actual=0;const total=document.querySelectorAll('.slide').length;document.getElementById('t').textContent=total;
+function pintar(){document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('activa',i===actual));document.getElementById('c').textContent=actual+1;document.getElementById('progreso').style.width=(actual/(total-1)*100)+'%';history.replaceState(null,'','#'+(actual+1));}
+function ir(d){actual=Math.max(0,Math.min(total-1,actual+d));pintar();}
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();ir(1);}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();ir(-1);}else if(e.key==='Home')ir(-total);else if(e.key==='End')ir(total);});
+let x=null;document.addEventListener('touchstart',e=>x=e.touches[0].clientX);document.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)ir(d<0?1:-1);x=null;});
+const n=parseInt((location.hash||'').slice(1),10);if(!isNaN(n))actual=Math.max(0,Math.min(total-1,n-1));pintar();
+</script></body></html>

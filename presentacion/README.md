@@ -9,7 +9,7 @@ Todo para preparar la exposición del proyecto. Separado por secciones para repa
 | **`ALCANCES_Y_LIMITACIONES.md`** | Revisión honesta de qué cubre, qué no, por capa, limitaciones y roadmap. |
 | **`DIAPOSITIVAS.md`** | Slides en **Marp-compatible Markdown** (`---` por diapositiva; separadores de sección `<!-- SECCIÓN ... -->`). |
 | **`DIAPOSITIVAS.html`** | **Presentación offline**, sin dependencias. Abrir en navegador. |
-| **`GUION.md`** | **Guion hablado** por sección: qué decir, qué mostrar, tiempo, preguntas, reparto libre, Q&A. |
+| **`GUION.md`** | **Guion** por sección: qué decir, qué mostrar, tiempo, preguntas, reparto libre, Q&A. |
 
 ## Ver las diapositivas
 
@@ -17,7 +17,7 @@ Todo para preparar la exposición del proyecto. Separado por secciones para repa
 # Opción 1 — offline, sin instalar nada
 start .\presentacion\DIAPOSITIVAS.html        # o doble clic
 
-# Opción 2 — PowerPoint nativo (editable, 16:9, 36 diapositivas)
+# Opción 2 — PowerPoint nativo (editable, 16:9, contenido conciso)
 start .\presentacion\DIAPOSITIVAS.pptx
 
 # Opción 3 — con Marp (si lo tienes)
