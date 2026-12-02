@@ -1,6 +1,17 @@
-from .contratos import ApartarRequest, ComprarRequest, CrearRifaRequest, ENDPOINTS
-from .controladores import Api
-__all__ = ['CrearRifaRequest', 'ApartarRequest', 'ComprarRequest', 'ENDPOINTS', 'Api']
+"""Capa API: contratos DTO, fachada y servidor HTTP JSON."""
 
-def post_compras(comprar: ComprarRequest, servicio):
-    return servicio.comprar(comprar.usuario_id, comprar.boleto_ids, comprar.metodo)
+from .controladores import Api
+from .contratos import (
+    ENDPOINTS,
+    ApartarRequest,
+    ComprarRequest,
+    CrearRifaRequest,
+    LoginRequest,
+    RegistrarRequest,
+)
+from .servidor import ServidorRifa, crear_servidor, servir
+
+__all__ = [
+    "Api", "ENDPOINTS", "CrearRifaRequest", "ApartarRequest", "ComprarRequest",
+    "RegistrarRequest", "LoginRequest", "ServidorRifa", "crear_servidor", "servir",
+]

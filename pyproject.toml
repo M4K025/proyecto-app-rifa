@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rifa-app"
+version = "2.1.0"
+description = "Rifa App: POO de 4 capas (FRONTEND, API, BACK, ORM) con API HTTP y frontend web"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Proyecto Rifa" }]
+keywords = ["poo", "sqlite", "http", "rifa", "arquitectura"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+# Solo para REGENERAR la diapositiva .pptx (la app no lo necesita en ejecución):
+pptx = ["python-pptx>=1.0"]
+
+[project.scripts]
+rifa = "rifa_app.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rifa_app = ["frontend/web/*"]
+
+[tool.unittest]
+start-dir = "tests"

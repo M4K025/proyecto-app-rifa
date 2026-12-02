@@ -1,50 +1,102 @@
+"""Frontend CLI: consume exclusivamente la fachada Api.
+
+No importa dominio, servicios ni ORM. Toda la interacción pasa por métodos
+públicos de Api, igual que el frontend web.
+"""
+
+from __future__ import annotations
+
 from ..api.contratos import ApartarRequest, ComprarRequest, CrearRifaRequest
-from ..back.dominio.enums import MetodoPago
+from ..configuracion import CANTIDAD_BOLETOS, META_POR_DEFECTO, PRECIO_BOLETO
+from ..errores import ErrorRifa
 
-def _input(msg, default=''):
-    v = input(f'{msg} [{default}]: ').strip()
-    return v or default
 
-def main(api):
-    print('== RIFA APP (FRONTEND -> API -> BACK -> ORM) ==')
+def _input(mensaje: str, predeterminado: str = "") -> str:
+    valor = input(f"{mensaje} [{predeterminado}]: ").strip()
+    return valor or predeterminado
+
+
+def main(api) -> None:
+    print("== RIFA APP — FRONTEND -> API -> BACK -> ORM ==")
+    print("Escriba 0 para salir. Para la interfaz web: python rifa.py --servir")
     while True:
-        print('\n1.Crear rifa 2.Ver rifas 3.Tablero 4.Registrarse 5.Apartar 6.Comprar 7.Sorteo 8.Reporte 0.Salir')
-        op = _input('Opción', '0')
+        print(
+            "\n1.Crear rifa  2.Ver rifas  3.Tablero  4.Registrarse  5.Apartar"
+            "\n6.Comprar     7.Sorteo     8.Reporte  9.Pagos pendientes  10.Cancelar  0.Salir"
+        )
         try:
-            if op == '1':
-                t = _input('Título', 'Rifa 2.000.000')
-                p = float(_input('Precio', '50000'))
-                c = int(_input('Cantidad', '10'))
-                rifa, meta = api.post_rifas(CrearRifaRequest(t, p, c))
-                print(f'Rifa {rifa.id} creada, {c} boletos de ${p:,.0f}. Meta ${meta.monto_meta:,.0f}')
-            elif op == '2':
-                for r in api.get_rifas():
-                    print(f'#{r.id} {r.titulo} ${r.monto_recaudado:,.0f}/${r.objetivo:,.0f} {r.estado.value}')
-            elif op == '3':
-                rid = int(_input('Rifa id', '1'))
-                for b in api.get_tablero(rid):
-                    print(f'boleto id={b.id} nro={b.numero} ${b.precio:,.0f} {b.estado.value}')
-            elif op == '4':
-                u = api.post_usuarios(_input('Nombre', 'Ana'), _input('Correo', 'ana@mail.com'))
-                print(f'Usuario {u.id} {u.nombre}')
-            elif op == '5':
-                b = api.post_apartar(ApartarRequest(int(_input('Boleto id', '1')), int(_input('Usuario id', '1'))))
-                print(f'Apartado #{b.numero} -> {b.estado.value}')
-            elif op == '6':
-                uid = int(_input('Usuario id', '1'))
-                bids = [int(x) for x in _input('Boletos ids (coma)', '1').split(',')]
-                compra, pago, comp = api.post_compras(ComprarRequest(uid, bids, MetodoPago.EFECTIVO))
-                print(f"Compra {compra.id} total=${compra.total:,.0f} {compra.estado.value} | {comp.enviar_por_correo('correo')}")
-            elif op == '7':
-                s = api.post_sorteo(int(_input('Rifa id', '1')))
-                print(f'Ganador boleto id={s.ganador_boleto_id}')
-            elif op == '8':
-                rid = int(_input('Rifa id', '1'))
-                rifas = [r for r in api.get_rifas() if r.id == rid] or api.rifa.rifas.listar()
-                r = next((x for x in rifas if x.id == rid), None)
-                rep = api.get_reporte(rid, recaudado=r.monto_recaudado if r else 0, objetivo=r.objetivo if r else 2000000)
-                print(rep.exportar())
-            elif op == '0':
+            opcion = _input("Opción", "0")
+        except (EOFError, KeyboardInterrupt):
+            print("\nHasta luego")
+            break
+        try:
+            if opcion == "1":
+                titulo = _input("Título", f"Rifa ${META_POR_DEFECTO:,.0f}")
+                precio = float(_input("Precio boleto", str(int(PRECIO_BOLETO))))
+                cantidad = int(_input("Cantidad", str(CANTIDAD_BOLETOS)))
+                rifa, meta = api.post_rifas(
+                    CrearRifaRequest(titulo, precio, cantidad, objetivo=META_POR_DEFECTO)
+                )
+                print(f"Rifa #{rifa.id}: {cantidad} boletos de ${precio:,.0f}. Meta ${meta.monto_meta:,.0f}")
+            elif opcion == "2":
+                rifas = api.get_rifas()
+                if not rifas:
+                    print("No hay rifas activas.")
+                for rifa in rifas:
+                    porcentaje = rifa.monto_recaudado / rifa.objetivo * 100
+                    print(
+                        f"#{rifa.id} {rifa.titulo}: ${rifa.monto_recaudado:,.0f}/"
+                        f"${rifa.objetivo:,.0f} ({porcentaje:.1f}%) {rifa.estado.value}"
+                    )
+            elif opcion == "3":
+                rifa_id = int(_input("Rifa id", "1"))
+                for boleto in api.get_tablero(rifa_id):
+                    print(f"  #{boleto.numero:02d} id={boleto.id} ${boleto.precio:,.0f} {boleto.estado.value}")
+            elif opcion == "4":
+                nombre = _input("Nombre", "Ana")
+                correo = _input("Correo", "ana@mail.com")
+                contrasena = _input("Contraseña (>=6)", "ana12345")
+                usuario = api.post_usuarios(nombre, correo, contrasena)
+                print(f"Usuario #{usuario.id}: {usuario.nombre} ({usuario.rol.value})")
+            elif opcion == "5":
+                boleto_id = int(_input("Boleto id", "1"))
+                comprador_id = int(_input("Usuario id", "1"))
+                boleto = api.post_apartar(ApartarRequest(boleto_id, comprador_id))
+                print(f"Apartado #{boleto.numero:02d} -> {boleto.estado.value}")
+            elif opcion == "6":
+                usuario_id = int(_input("Usuario id", "1"))
+                ids = [int(x) for x in _input("Boletos ids (separados por coma)", "1").split(",")]
+                metodo = _input("Método (EFECTIVO/TRANSFERENCIA/TARJETA/PSE)", "EFECTIVO")
+                compra, pago, comprobante = api.post_compras(
+                    ComprarRequest(usuario_id, ids, metodo)
+                )
+                print(
+                    f"Compra #{compra.id}: ${compra.total:,.0f} {compra.estado.value} | "
+                    f"pago {pago.estado.value} | {comprobante.codigo_qr if comprobante else 'sin comprobante'}"
+                )
+            elif opcion == "7":
+                rifa_id = int(_input("Rifa id", "1"))
+                sorteo = api.post_sorteo(rifa_id)
+                print(f"Ganador: boleto id={sorteo.ganador_boleto_id}")
+            elif opcion == "8":
+                rifa_id = int(_input("Rifa id", "1"))
+                print(api.get_reporte(rifa_id).exportar())
+            elif opcion == "9":
+                pendientes = api.get_pagos_pendientes()
+                print("Pagos pendientes:", [p.id for p in pendientes] or "ninguno")
+                if pendientes:
+                    pago_id = int(_input("Pago id a aprobar", str(pendientes[0].id)))
+                    api.post_pago_aprobar(pago_id)
+                    print(f"Pago #{pago_id} aprobado")
+            elif opcion == "10":
+                compra = api.post_compras_cancelar(int(_input("Compra id", "1")))
+                print(f"Compra #{compra.id} anulada")
+            elif opcion == "0":
                 break
-        except Exception as e:
-            print(f'Error: {e}')
+            else:
+                print("Opción no válida")
+        except (ErrorRifa, ValueError) as exc:
+            print(f"Error: {exc}")
+        except (EOFError, KeyboardInterrupt):
+            print("\nHasta luego")
+            break

@@ -1,22 +1,43 @@
+"""Prueba de humo final (sin dependencias, SQLite en memoria)."""
+
+from __future__ import annotations
+
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from app import crear_api
-from rifa_app.api.contratos import ComprarRequest, CrearRifaRequest
-from rifa_app.back.dominio.enums import MetodoPago
 
-def test_producto_final():
-    api, _ = crear_api(':memory:')
-    u = api.post_usuarios('Ana', 'ana@mail.com', telefono='300')
-    rifa, meta = api.post_rifas(CrearRifaRequest('Rifa 2.000.000', 50000, 10))
-    assert len(api.get_tablero(rifa.id)) == 10
-    b5 = [b for b in api.get_tablero(rifa.id) if b.numero == 5][0]
-    compra, pago, comp = api.post_compras(ComprarRequest(u.id, [b5.id], MetodoPago.EFECTIVO))
-    assert compra.total == 50000 and pago.estado.value == 'APROBADO'
-    rep = api.get_reporte(rifa.id, recaudado=api.rifa.rifas.obtener(rifa.id).monto_recaudado)
-    assert 'vendidos=1' in rep.contenido
-    sorteo = api.post_sorteo(rifa.id)
-    assert sorteo.ganador_boleto_id == b5.id
-    print('OK producto final: rifa+compra+pago+reporte+sorteo con ORM SQLite')
-if __name__ == '__main__':
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from rifa_app.api.contratos import ComprarRequest, CrearRifaRequest  # noqa: E402
+from rifa_app.back.dominio import EstadoBoleto, EstadoPago  # noqa: E402
+from rifa_app.fabrica import crear_api  # noqa: E402
+
+
+def test_producto_final() -> None:
+    api, db = crear_api(":memory:")
+    try:
+        rifa, _ = api.post_rifas(CrearRifaRequest("Rifa final", 50_000, 10))
+        assert len(api.get_tablero(rifa.id)) == 10
+
+        usuario = api.get_usuario_por_correo("cliente@rifa.test")
+        boleto = api.get_tablero(rifa.id)[0]
+        compra, pago, comprobante = api.post_compras(
+            ComprarRequest(usuario.id, [boleto.id])
+        )
+        assert compra.total == 50_000
+        assert pago.estado is EstadoPago.APROBADO
+        assert comprobante is not None
+
+        reporte = api.get_reporte(rifa.id).resumen()
+        assert reporte["vendidos"] == 1
+        assert reporte["disponibles"] == 9
+
+        sorteo = api.post_sorteo(rifa.id, seed=7)
+        assert sorteo.ganador_boleto_id == boleto.id
+        assert api.get_tablero(rifa.id)[0].estado is EstadoBoleto.VENDIDO
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
     test_producto_final()
+    print("OK producto final: rifa+compra+pago+reporte+sorteo con ORM SQLite")

@@ -1,7 +1,7 @@
-# 01 — Diagrama de clases (dominio, pasado a limpio)
+# 01 — Diagrama de clases (dominio)
 
-Unifica tus 3 hojas de cuaderno + `ComprarBoleta.xmi`.
-Correcciones aplicadas: nombres consistentes, tipos explícitos, estados como `enum`, se eliminan duplicados (ej. `Compra`/`Pago` separados, `MetaRecaudacion` separada de `Rifa`).
+Unifica las hojas de cuaderno + `ComprarBoleta.xmi`. Nombres consistentes,
+estados como `enum`, y separación de responsabilidades.
 
 ```mermaid
 classDiagram
@@ -12,9 +12,11 @@ classDiagram
     -str telefono
     -str documento
     -RolUsuario rol
-    +registrar() void
-    +iniciar_sesion() bool
-    +actualizar() void
+    -str contrasena_hash
+    -bool activo
+    +registrar(contrasena) void
+    +verificar_contrasena() bool
+    +actualizar(cambios) void
   }
 
   class Rifa {
@@ -26,32 +28,38 @@ classDiagram
     -date fecha_inicio
     -date fecha_fin
     -EstadoRifa estado
+    -str premio_nombre
+    -bool premio_usado
     +crear() void
-    +actualizar() void
+    +abonar(valor) void
+    +reembolsar(valor) void
     +verificar_meta() bool
-    +listar_boletos_disponibles() list
+    +finalizar() void
   }
 
   class Boleto {
     -int id
     -int numero
     -float precio
+    -int rifa_id
     -EstadoBoleto estado
     -datetime fecha_apartado
-    -int rifa_id
     -int comprador_id
     -int vendedor_id
     +reservar(comprador_id) void
+    +marcar_pagado() void
     +marcar_vendido() void
     +liberar() void
   }
 
   class Compra {
     -int id
-    -datetime fecha
-    -float total
+    -int usuario_id
+    -list~Boleto~ boletos
     -MetodoPago metodo_pago
     -EstadoCompra estado
+    -datetime fecha
+    -float total_pagado
     +calcular_total() float
     +confirmar() void
     +anular() void
@@ -62,8 +70,8 @@ classDiagram
     -int compra_id
     -float monto
     -str referencia
-    -datetime fecha
     -EstadoPago estado
+    -datetime fecha
     +aprobar() void
     +rechazar() void
   }
@@ -72,9 +80,10 @@ classDiagram
     -int id
     -int rifa_id
     -datetime fecha_sorteo
-    -int ganador_id
-    -EstadoRifa estado
-    +realizar_sorteo() int
+    -int ganador_boleto_id
+    -EstadoSorteo estado
+    -int semilla
+    +realizar_sorteo(ids, seed) int
   }
 
   class MetaRecaudacion {
@@ -90,31 +99,41 @@ classDiagram
   class Reporte {
     -int id
     -int rifa_id
-    -datetime fecha_generacion
     -TipoReporte tipo
-    +generar() void
+    -datetime fecha_generacion
+    -str contenido
+    +generar(resumen) void
+    +resumen() dict
     +exportar() str
   }
 
   class Comprobante {
     -int id
     -int compra_id
-    -datetime fecha_emision
+    -str numero
     -str codigo_qr
-    +enviar_por_correo() void
+    -float total
+    -str moneda
+    -str rifa_titulo
+    -str emitido_a
+    -str metodo_pago
+    -datetime fecha_emision
+    -bool anulado
+    +enviar_por_correo(destino) str
+    +boletos() list
   }
 
   Usuario "1" --> "0..*" Compra : realiza
   Compra "1" --> "1..*" Boleto : incluye
   Boleto "0..*" --> "1" Rifa : perteneceA
-  Compra "1" --> "1" Comprobante : genera
+  Compra "1" --> "0..1" Comprobante : genera
   Compra "1" --> "1..*" Pago : tiene
   Rifa "1" --> "0..1" Sorteo : define
   Rifa "1" --> "0..1" MetaRecaudacion : controla
   Rifa "1" --> "0..*" Reporte : origina
 ```
 
-## Enums (no los dibujaste, pero los usabas en texto)
+## Enums (8)
 
 - `RolUsuario`: ADMIN, ORGANIZADOR, VENDEDOR, CLIENTE
 - `EstadoRifa`: ACTIVA, FINALIZADA, CANCELADA
@@ -122,11 +141,17 @@ classDiagram
 - `EstadoCompra`: PENDIENTE, CONFIRMADA, ANULADA
 - `MetodoPago`: EFECTIVO, TRANSFERENCIA, TARJETA, PSE
 - `EstadoPago`: PENDIENTE, APROBADO, RECHAZADO
+- `EstadoSorteo`: PENDIENTE, REALIZADO, ANULADO
 - `TipoReporte`: CUENTAS, RECAUDACION, BOLETOS
 
-## Decisiones de sentido
+## Decisiones de diseño
 
-1. `Boleto` no guarda `total`; `Compra.calcular_total()` lo deriva (evita inconsistencia).
-2. `Pago` separado de `Compra`: una compra puede tener varios intentos de pago.
-3. `Sorteo` y `MetaRecaudacion` separados de `Rifa` (principio responsabilidad única).
-4. `Comprobante` (caso Comprar Boleta) ≠ `Reporte` (cierre administrativo).
+1. `Compra.total_pagado` se **persiste**: si cambia el precio del boleto, el
+   histórico no se altera. `Compra.total` lo usa y calcula si aún no se cobró.
+2. `Pago` separado de `Compra`: permite reintentos y el flujo
+   PENDIENTE → APROBADO/RECHAZADO.
+3. `Sorteo` y `MetaRecaudacion` separados de `Rifa` (responsabilidad única).
+   `EstadoSorteo` es propio (antes se reutilizaba `EstadoRifa` incorrectamente).
+4. `Comprobante` ≠ `Reporte`: el primero es del cliente (QR), el segundo es
+   cierre administrativo en JSON.
+5. `Usuario` guarda `contrasena_hash` (PBKDF2) y `activo`; nunca la clave en texto.

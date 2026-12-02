@@ -1,0 +1,2 @@
+# Solo para REGENERAR la diapositiva .pptx (la app no lo necesita):
+python-pptx>=1.0
